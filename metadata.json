@@ -1,0 +1,8 @@
+{
+  "name": "MOZA LIVE ",
+  "description": "Vertical short-form video feed, discovery showcase, and creator studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

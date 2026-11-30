@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: #09090B;
+    color: #F4F4F5;
+    overscroll-behavior-y: contain;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbars cleanly for vertical snap feed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle cinema motion presets for image-backed short reels */
+@keyframes kenburnsZoom {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes kenburnsPan {
+  0% {
+    transform: scale(1.09) translate3d(-2.5%, 0, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(2.5%, -1.5%, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-2.5%, 0, 0);
+  }
+}
+
+@keyframes kenburnsDrift {
+  0% {
+    transform: scale(1.06) translate3d(0, 2%, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(1%, -2%, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(0, 2%, 0);
+  }
+}
+
+@keyframes spinDisc {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes heartPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4) rotate(-12deg);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.25) rotate(6deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(-50%, -65%) scale(1) rotate(-3deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -120%) scale(1.15) rotate(0deg);
+  }
+}
+
+.animate-kenburns-zoom {
+  animation: kenburnsZoom 18s ease-in-out infinite;
+}
+
+.animate-kenburns-pan {
+  animation: kenburnsPan 20s ease-in-out infinite;
+}
+
+.animate-kenburns-drift {
+  animation: kenburnsDrift 16s ease-in-out infinite;
+}
+
+.animate-disc {
+  animation: spinDisc 4.5s linear infinite;
+}
+
+.animate-heart-pop {
+  animation: heartPop 750ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.paused-animation {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kenburns-zoom,
+  .animate-kenburns-pan,
+  .animate-kenburns-drift,
+  .animate-disc {
+    animation: none !important;
+  }
+}
